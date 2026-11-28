@@ -3,7 +3,7 @@
 # 使用方式：由支持 agents/*.yaml 约定的运行器读取，把 instructions 指向的文件作为系统提示注入。
 
 name: make-knowledge-cards
-version: 1.0.0
+version: 0.1.0
 
 # 展示用元信息
 display_name: 知识卡片生成器
