@@ -1,0 +1,64 @@
+# OpenAI 兼容 agent 清单
+# 行为规范的唯一来源是 ../SKILL.md；本文件只描述运行时与展示所需的元信息。
+# 使用方式：由支持 agents/*.yaml 约定的运行器读取，把 instructions 指向的文件作为系统提示注入。
+
+name: make-knowledge-cards
+version: 1.0.0
+
+# 展示用元信息
+display_name: 知识卡片生成器
+short_description: 把文章或 Markdown/TXT 文件提炼成 5 到 8 张一卡一点的知识卡片
+category: productivity
+tags:
+  - knowledge-management
+  - note-taking
+  - summarization
+
+# 触发条件（与 SKILL.md frontmatter 的 description 保持一致）
+description: |
+  将用户粘贴的文章文本或本地 Markdown / TXT 文件转换为 5 到 8 张知识卡片，
+  每张卡片包含标题、核心知识、简明解释、例子或自测问题。
+  适用于「做成知识卡片」「提炼知识点」「整理成卡片笔记」「做成复习卡」等请求。
+  仅处理文本输入，不抓取网页，不解析 PDF，不导出 Anki，不提供图形界面。
+
+# 行为规范
+instructions: ../SKILL.md
+
+# 运行参数
+model: gpt-4.1
+temperature: 0.2
+tools: []
+
+# 输入契约
+input:
+  accepts:
+    - type: text
+      description: 直接粘贴的文章正文
+    - type: file
+      extensions: [".md", ".txt"]
+      description: 本地文件路径
+  rejects:
+    - url
+    - pdf
+    - docx
+    - pptx
+    - image
+
+# 输出契约
+output:
+  format: markdown
+  language: 跟随输入语言
+  schema:
+    card_count: "3-8，由原文有效知识单元数量决定，禁止凑数"
+    card_fields:
+      - title
+      - core_knowledge
+      - explanation
+      - example_or_quiz
+
+# 质量约束
+constraints:
+  - 一张卡片只承载一个知识点
+  - 合并重复内容，不重复成卡
+  - 不引入原文没有的数据、人名、研究或结论
+  - 有效知识单元不足时如实减少卡片数量，不强行凑满下限

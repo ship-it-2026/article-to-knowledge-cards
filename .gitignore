@@ -1,0 +1,21 @@
+# 工作数据与开发日志（本地过程记录，不进公开仓库）
+.workbuddy/memory/
+# 如需忽略整个平台数据目录（注意：会连 .workbuddy/skills/ 下的项目级技能一起忽略）
+# .workbuddy/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# 临时文件
+*.tmp
+*.bak
+*.swp
+*~
